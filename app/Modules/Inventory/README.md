@@ -27,7 +27,7 @@ Keeps `products.stock` correct: deducts on orders, restores on cancellation, rec
 
 **Your work: Must items (graded)**
 - [ ] 1. `restoreStock()`: add quantities back, record `cancel` movements, run only once per order
-- [ ] 2. Fire `StockLow` when a sale takes a product to or below the threshold
+- [x] 2. Fire `StockLow` when a sale takes a product to or below the threshold
 - [ ] 3. Admin stock page (`/admin/inventory`): every product's stock with a restock form that records a `restock` movement
 - [ ] 4. Feature tests: order deducts, cancel restores once, restock adds, `StockLow` fires (`Event::fake()`)
 

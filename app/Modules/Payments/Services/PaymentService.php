@@ -3,9 +3,11 @@
 namespace App\Modules\Payments\Services;
 
 use App\Contracts\PaymentServiceInterface;
+use App\Events\PaymentConfirmed;
 use App\Modules\Orders\Models\Order;
 use App\Modules\Payments\Gateway\GatewayClient;
 use App\Modules\Payments\Models\Payment;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -41,12 +43,62 @@ class PaymentService implements PaymentServiceInterface
 
     public function handleWebhook(array $payload): void
     {
-        // The controller has already checked the signature (TODO Payments team, Must 2).
-        // TODO (Payments team, Must 3):
-        // 1. Find the payment: Payment::where('gateway_reference', $payload['data']['id'])
-        // 2. Ignore it if the payment is already paid or failed (gateways may send the same webhook twice)
-        // 3. 'checkout.paid'   -> status = paid, paid_at = now(), then PaymentConfirmed::dispatch($payment)
-        //    'checkout.failed' -> status = failed
-        Log::info('Payment webhook received', $payload);
+        $type = $payload['type'] ?? null;
+        $data = $payload['data'] ?? null;
+        $statuses = [
+            'checkout.paid' => Payment::PAID,
+            'checkout.failed' => Payment::FAILED,
+        ];
+
+        if (! is_string($type) || ! isset($statuses[$type]) || ! is_array($data)
+            || ! isset($data['id'], $data['reference'], $data['amount'], $data['status'])
+            || ! is_string($data['id']) || ! is_string($data['reference'])
+            || ! is_numeric($data['amount']) || ! is_string($data['status'])) {
+            Log::warning('Ignoring malformed or unsupported payment webhook.');
+
+            return;
+        }
+
+        $payment = Payment::query()
+            ->where('gateway_reference', $data['id'])
+            ->first();
+
+        if (! $payment) {
+            Log::warning('Ignoring webhook for an unknown payment.', ['gateway_reference' => $data['id']]);
+
+            return;
+        }
+
+        $expectedStatus = $statuses[$type];
+        $expectedReference = 'PAY-'.$payment->id;
+        $amountInCents = (int) round((float) $data['amount'] * 100);
+        $expectedAmountInCents = (int) round((float) $payment->amount * 100);
+
+        if ($data['reference'] !== $expectedReference
+            || $data['status'] !== ($expectedStatus === Payment::PAID ? 'paid' : 'failed')
+            || $amountInCents !== $expectedAmountInCents) {
+            Log::warning('Ignoring payment webhook with mismatched payment details.', ['payment_id' => $payment->id]);
+
+            return;
+        }
+
+        $confirmedPayment = DB::transaction(function () use ($payment, $expectedStatus): ?Payment {
+            $lockedPayment = Payment::query()->lockForUpdate()->findOrFail($payment->id);
+
+            if ($lockedPayment->status !== Payment::PENDING) {
+                return null;
+            }
+
+            $lockedPayment->update([
+                'status' => $expectedStatus,
+                'paid_at' => $expectedStatus === Payment::PAID ? now() : null,
+            ]);
+
+            return $expectedStatus === Payment::PAID ? $lockedPayment->fresh() : null;
+        });
+
+        if ($confirmedPayment) {
+            PaymentConfirmed::dispatch($confirmedPayment);
+        }
     }
 }

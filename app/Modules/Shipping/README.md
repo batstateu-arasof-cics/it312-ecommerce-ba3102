@@ -25,10 +25,10 @@ Shipping fees by province or region, a shipment record per order (courier, track
 > - [x] `CreateShipment` listener registered on `OrderPlaced`
 
 **Your work: Must items (graded)**
-- [ ] 1. Fee lookup by province, then region, then default; seeder with at least 4 provinces
-- [ ] 2. `CreateShipment` listener body: one `preparing` shipment per order
-- [ ] 3. Admin shipments list: enter courier and tracking number, mark shipped, fire `OrderShipped`
-- [ ] 4. Customer tracking page (`/orders/{order}/tracking`), owner only + feature tests
+- [x] 1. Fee lookup by province, then region, then default; seeder with at least 4 provinces
+- [x] 2. `CreateShipment` listener body: one `preparing` shipment per order
+- [x] 3. Admin shipments list: enter courier and tracking number, mark shipped, fire `OrderShipped`
+- [x] 4. Customer tracking page (`/orders/{order}/tracking`), owner only + feature tests
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [ ] Admin page to manage shipping rates
@@ -37,11 +37,11 @@ Shipping fees by province or region, a shipment record per order (courier, track
 ## Interface provided — `App\Contracts\ShippingServiceInterface`
 | Method | Parameters | Returns | Status |
 | --- | --- | --- | --- |
-| `getShippingFee` | `?Address $address` | `float` | Flat fee only |
+| `getShippingFee` | `?Address $address` | `float` | Province, then region, then default |
 | `getTracking` | `int $orderId` | `?Shipment` | Done |
 
 ## Events
-- Fires: `OrderShipped` (to do)
+- Fires: `OrderShipped` when an admin marks a shipment shipped
 - Listens to: `OrderPlaced` → `CreateShipment`
 
 ## Dependencies used
@@ -57,11 +57,17 @@ Shipping fees by province or region, a shipment record per order (courier, track
 | `shipments` | order_id (unique), courier, tracking_number, status, shipped_at, delivered_at | same file |
 
 ## Routes
-None yet.
+| Method | URI | Controller@action | Middleware |
+| --- | --- | --- | --- |
+| GET | `/orders/{order}/tracking` | `TrackingController@show` | auth, order owner |
+| GET | `/admin/shipments` | `AdminShipmentController@index` | auth, admin |
+| POST | `/admin/shipments/{shipment}/ship` | `AdminShipmentController@ship` | auth, admin |
 
 ## Setup and testing
-- Manual test: checkout shows ₱150 shipping
-- Automated tests:
+- Manual test: unmatched addresses use the ₱150 default; seeded province and region matches use their configured fees.
+- Checkout accepts a shipping address and previews the applicable province/region rate before order placement.
+- Default data: `php artisan db:seed --class="App\Modules\Shipping\Database\Seeders\ShippingRateSeeder"`
+- Automated tests: `php artisan test tests/Feature/Shipping/ShippingFlowTest.php`
 
 ## Changelog
 | Date | Change | PR # | Author |

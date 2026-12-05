@@ -26,7 +26,7 @@ Checkout, order creation from the cart, customer order history and detail, cance
 
 **Your work: Must items (graded)**
 - [ ] 1. Order detail page (`/orders/{order}`): items, totals, address, payment status, tracking from `ShippingServiceInterface`; owner only
-- [ ] 2. Cancel a pending order (`POST /orders/{order}/cancel`); `updateStatus()` enforces `canTransitionTo()` and fires `OrderCancelled`
+- [x] 2. Cancel a pending order (`POST /orders/{order}/cancel`); `updateStatus()` enforces `canTransitionTo()` and fires `OrderCancelled`
 - [ ] 3. Admin order list with a status dropdown that calls `updateStatus()` (`/admin/orders`)
 - [ ] 4. Re-check stock for every item before placing the order + feature tests (totals, empty cart, cancel, invalid transition)
 
@@ -67,6 +67,7 @@ Checkout, order creation from the cart, customer order history and detail, cance
 | GET | `/checkout` | `CheckoutController@show` | auth |
 | POST | `/checkout` | `CheckoutController@store` | auth |
 | GET | `/orders` | `OrderController@index` | auth |
+| POST | `/orders/{order}/cancel` | `OrderController@cancel` | auth |
 
 ## Setup and testing
 - Manual test: add items to the cart, check out with COD, see the order in `/orders` and the stock go down on the product page

@@ -29,7 +29,7 @@ class StarterFlowTest extends TestCase
 
     public function test_customer_can_check_out_with_cash_on_delivery(): void
     {
-        $customer = User::where('email', 'customer@shop.test')->first();
+        $customer = User::where('role', 'customer')->first();
         $product = Product::first();
         $stockBefore = $product->stock;
 
@@ -40,7 +40,15 @@ class StarterFlowTest extends TestCase
         $this->actingAs($customer)->get(route('checkout.show'))->assertOk();
 
         $this->actingAs($customer)
-            ->post(route('checkout.store'), ['payment_method' => 'cod'])
+            ->post(route('checkout.store'), [
+                'payment_method' => 'cod',
+                'recipient' => 'Test Customer',
+                'phone' => '09123456789',
+                'street' => '1 Test Street',
+                'city' => 'Test City',
+                'province' => 'Unlisted Province',
+                'region' => 'Unlisted Region',
+            ])
             ->assertRedirect(route('orders.index'));
 
         $order = Order::where('user_id', $customer->id)->first();
@@ -56,8 +64,8 @@ class StarterFlowTest extends TestCase
 
     public function test_only_admins_can_open_the_dashboard(): void
     {
-        $customer = User::where('email', 'customer@shop.test')->first();
-        $admin = User::where('email', 'admin@shop.test')->first();
+        $customer = User::where('role', 'customer')->first();
+        $admin = User::where('role', 'admin')->first();
 
         $this->actingAs($customer)->get(route('admin.dashboard'))->assertForbidden();
         $this->actingAs($admin)->get(route('admin.dashboard'))
