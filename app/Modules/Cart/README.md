@@ -23,13 +23,13 @@ Shopping cart (add, update quantity, remove, subtotal) and wishlist (save for la
 > - [x] `CartService::getItems()`, `getSubtotal()`, `clear()`
 
 **Your work: Must items (graded)**
-- [ ] 1. Stock check when adding (`CatalogServiceInterface::isAvailable`)
-- [ ] 2. Update quantity, with ownership check
-- [ ] 3. Remove item, with ownership check
-- [ ] 4. Wishlist: add/remove on the product page and a wishlist page + feature tests (stock limit, another user's item gives 403)
+- [x] 1. Stock check when adding (`CatalogServiceInterface::isAvailable`)
+- [x] 2. Update quantity, with ownership check
+- [x] 3. Remove item, with ownership check
+- [x] 4. Wishlist: add/remove on the product page and a wishlist page + feature tests (stock limit, another user's item gives 403)
 
 **Your work: Stretch items (bonus, after all Musts)**
-- [ ] Move a wishlist item to the cart
+- [x] Move a wishlist item to the cart
 - [ ] Cart item count in the nav (coordinate with Platform team; layout is shared)
 
 ## Interface provided — `App\Contracts\CartServiceInterface`
@@ -61,12 +61,19 @@ Shopping cart (add, update quantity, remove, subtotal) and wishlist (save for la
 | --- | --- | --- | --- |
 | GET | `/cart` | `CartController@index` | auth |
 | POST | `/cart/{product}` | `CartController@add` | auth |
+| PATCH | `/cart/items/{item}` | `CartController@update` | auth |
+| DELETE | `/cart/items/{item}` | `CartController@remove` | auth |
+| GET | `/wishlist` | `CartWishlistController@index` | auth |
+| POST | `/wishlist/{product}` | `CartWishlistController@toggle` | auth |
+| DELETE | `/wishlist/items/{item}` | `CartWishlistController@remove` | auth |
+| POST | `/wishlist/items/{item}/move-to-cart` | `CartWishlistController@moveToCart` | auth |
 
 ## Setup and testing
-- Manual test: log in as `customer@shop.test`, add two products, open `/cart`
-- Automated tests:
+- Manual test: log in as `customer@shop.test`, open a product and click **Add to wishlist**, then `/wishlist`
+- Automated tests: `php artisan test tests/Feature/Cart`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-02 | Cart update/remove, stock checks, wishlist page and move-to-cart | — | Group 4 |
