@@ -91,7 +91,7 @@ Categories, product listing, product detail page, and admin product management w
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
-| 2026-12-04 | [Catalog] Add category page and sidebar links (Must 1) | | Group 9 |
-| 2026-12-04 | [Catalog] Add admin product list, create, edit, deactivate (Must 2) | | Group 9 |
-| 2026-12-04 | [Catalog] Add product image upload, update `Product::imageUrl()` (Must 3) | | Group 9 |
-| 2026-12-04 | [Catalog] Add admin category management and feature tests (Must 4) | | Group 9 |
+| 2026-12-12 | [Catalog] Add category page and sidebar links (Must 1) | #54 | Group 9 |
+| 2026-12- | [Catalog] Add admin product list, create, edit, deactivate (Must 2) | | Group 9 |
+| 2026-12- | [Catalog] Add product image upload, update `Product::imageUrl()` (Must 3) | | Group 9 |
+| 2026-12- | [Catalog] Add admin category management and feature tests (Must 4) | | Group 9 |
