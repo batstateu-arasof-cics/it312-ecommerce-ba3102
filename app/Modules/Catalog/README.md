@@ -8,7 +8,7 @@
 ## Team — Group 9
 | | |
 | --- | --- |
-| Group GitHub account | _not set yet: add it in your first PR_ |
+| Group GitHub account | @pzyrellshayne, @xKiyoshi,  |
 | Members | 4 (names are in the class tracker) |
 
 ## Scope
@@ -25,10 +25,10 @@ Categories, product listing, product detail page, and admin product management w
 > - [x] `CatalogService::getProduct()` and `isAvailable()`
 
 **Your work: Must items (graded)**
-- [ ] 1. Category page (`/categories/{slug}`) and working links in the sidebar
-- [ ] 2. Admin product list, create, edit, deactivate (`/admin/products`) with validation (price > 0, unique slug from name)
-- [ ] 3. Product image upload to `storage/app/public/products`; update `Product::imageUrl()`
-- [ ] 4. Admin category create, edit, delete + feature tests for the admin pages
+- [x] 1. Category page (`/categories/{slug}`) and working links in the sidebar
+- [x] 2. Admin product list, create, edit, deactivate (`/admin/products`) with validation (price > 0, unique slug from name)
+- [x] 3. Product image upload to `storage/app/public/products`; update `Product::imageUrl()`
+- [x] 4. Admin category create, edit, delete + feature tests for the admin pages
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [ ] Multiple images per product
@@ -64,13 +64,34 @@ Categories, product listing, product detail page, and admin product management w
 | --- | --- | --- | --- |
 | GET | `/products` | `ProductController@index` | — |
 | GET | `/products/{product:slug}` | `ProductController@show` | — |
+| GET | `/categories/{category:slug}` | `ProductController@category` | — |
+| GET | `/admin/products` | `AdminProductController@index` | auth, admin |
+| GET | `/admin/products/create` | `AdminProductController@create` | auth, admin |
+| POST | `/admin/products` | `AdminProductController@store` | auth, admin |
+| GET | `/admin/products/{product}/edit` | `AdminProductController@edit` | auth, admin |
+| PUT | `/admin/products/{product}` | `AdminProductController@update` | auth, admin |
+| PATCH | `/admin/products/{product}/toggle` | `AdminProductController@toggle` (deactivate / activate) | auth, admin |
+| GET | `/admin/categories` | `AdminCategoryController@index` | auth, admin |
+| GET | `/admin/categories/create` | `AdminCategoryController@create` | auth, admin |
+| POST | `/admin/categories` | `AdminCategoryController@store` | auth, admin |
+| GET | `/admin/categories/{category}/edit` | `AdminCategoryController@edit` | auth, admin |
+| PUT | `/admin/categories/{category}` | `AdminCategoryController@update` | auth, admin |
+| DELETE | `/admin/categories/{category}` | `AdminCategoryController@destroy` | auth, admin |
 
 ## Setup and testing
 - Seeded data: 4 categories, 12 products
 - Manual test: open `/products`, open a product, check price and stock
-- Automated tests:
+- Category page: click a category in the sidebar of `/products`
+- Admin pages: log in as `admin@shop.test`, open `/admin/products` and `/admin/categories`
+- Image upload needs the storage link once: `php artisan storage:link` (uploads go to `storage/app/public/products`)
+- Notes: products are deactivated, not deleted (orders point to them). A category that still has products or sub-categories cannot be deleted. The admin form only sets stock when a product is created.
+- Automated tests: `php artisan test tests/Feature/Catalog` (`CategoryPageTest`, `AdminProductTest`, `AdminCategoryTest`; the image tests need the PHP `gd` extension)
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-04 | [Catalog] Add category page and sidebar links (Must 1) | | Group 9 |
+| 2026-12-04 | [Catalog] Add admin product list, create, edit, deactivate (Must 2) | | Group 9 |
+| 2026-12-04 | [Catalog] Add product image upload, update `Product::imageUrl()` (Must 3) | | Group 9 |
+| 2026-12-04 | [Catalog] Add admin category management and feature tests (Must 4) | | Group 9 |
