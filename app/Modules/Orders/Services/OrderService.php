@@ -7,6 +7,7 @@ use App\Contracts\OrderServiceInterface;
 use App\Contracts\ShippingServiceInterface;
 use App\Contracts\UserServiceInterface;
 use App\Contracts\VoucherServiceInterface;
+use App\Events\OrderCancelled;
 use App\Events\OrderPlaced;
 use App\Modules\Orders\Models\Order;
 use App\Modules\Users\Models\Address;
@@ -31,9 +32,8 @@ class OrderService implements OrderServiceInterface
             throw new RuntimeException('The cart is empty.');
         }
 
-        // TODO (Orders team): use $checkout['address_id'] when the customer picks an address (after Users team builds the address book)
         $address = isset($checkout['address_id'])
-            ? Address::where('user_id', $userId)->find($checkout['address_id'])
+            ? Address::where('user_id', $userId)->findOrFail($checkout['address_id'])
             : $this->users->getDefaultAddress($userId);
 
         $voucherCode = $checkout['voucher_code'] ?? null;
@@ -88,10 +88,15 @@ class OrderService implements OrderServiceInterface
 
         $order = Order::findOrFail($orderId);
 
-        // TODO (Orders team, Must 2): throw InvalidArgumentException when ! $order->canTransitionTo($status)
-        // TODO (Orders team, Must 2): after saving, fire OrderCancelled::dispatch($order) when $status is cancelled
+        if (! $order->canTransitionTo($status)) {
+            throw new InvalidArgumentException("Order cannot transition from {$order->status} to {$status}.");
+        }
 
         $order->update(['status' => $status]);
+
+        if ($status === Order::CANCELLED) {
+            OrderCancelled::dispatch($order);
+        }
 
         return $order;
     }

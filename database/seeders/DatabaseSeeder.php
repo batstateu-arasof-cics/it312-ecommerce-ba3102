@@ -6,20 +6,17 @@ use App\Models\User;
 use App\Modules\Catalog\Models\Category;
 use App\Modules\Catalog\Models\Product;
 use App\Modules\Reviews\Models\Review;
+use App\Modules\Shipping\Seeders\ShippingRateSeeder;
 use App\Modules\Vouchers\Models\Voucher;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
-/**
- * Instructor-owned demo data. Teams add their own seeders as database/seeders/<Module>Seeder.php
- * and ask the instructor to call them below.
- */
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create(['name' => 'Shop Admin', 'email' => 'admin@shop.test', 'password' => 'password', 'role' => 'admin']);
-        $customer = User::create(['name' => 'Juan Dela Cruz', 'email' => 'customer@shop.test', 'password' => 'password', 'role' => 'customer']);
+        User::create(['name' => 'Shop Admin', 'email' => 'adminshop@gmail.com', 'password' => 'password', 'role' => 'admin']);
+        $customer = User::create(['name' => 'Albert Einstein', 'email' => 'londonstate0@gmail.com', 'password' => '#albert12345!', 'role' => 'customer']);
 
         $catalog = [
             'Coffee' => [
@@ -67,6 +64,6 @@ class DatabaseSeeder extends Seeder
         Review::create(['product_id' => 1, 'user_id' => $customer->id, 'rating' => 5, 'comment' => 'Matapang at mabango. Sulit!']);
         Review::create(['product_id' => 2, 'user_id' => $customer->id, 'rating' => 4, 'comment' => 'Smooth, not too bitter.']);
 
-        // TODO (Shipping team): $this->call(ShippingRateSeeder::class);
+        $this->call(ShippingRateSeeder::class);
     }
 }
