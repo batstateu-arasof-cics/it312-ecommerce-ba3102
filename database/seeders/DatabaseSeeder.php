@@ -6,7 +6,7 @@ use App\Models\User;
 use App\Modules\Catalog\Models\Category;
 use App\Modules\Catalog\Models\Product;
 use App\Modules\Reviews\Models\Review;
-use App\Modules\Shipping\Database\Seeders\ShippingRateSeeder;
+use App\Modules\Shipping\Seeders\ShippingRateSeeder;
 use App\Modules\Vouchers\Models\Voucher;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;

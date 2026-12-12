@@ -66,7 +66,7 @@ Shipping fees by province or region, a shipment record per order (courier, track
 ## Setup and testing
 - Manual test: unmatched addresses use the ₱150 default; seeded province and region matches use their configured fees.
 - Checkout accepts a shipping address and previews the applicable province/region rate before order placement.
-- Default data: `php artisan db:seed --class="App\Modules\Shipping\Database\Seeders\ShippingRateSeeder"`
+- Default data: `php artisan db:seed --class="App\Modules\Shipping\Seeders\ShippingRateSeeder"`
 - Automated tests: `php artisan test tests/Feature/Shipping/ShippingFlowTest.php`
 
 ## Changelog

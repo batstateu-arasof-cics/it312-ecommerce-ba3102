@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Shipping\Database\Seeders;
+namespace App\Modules\Shipping\Seeders;
 
 use App\Modules\Shipping\Models\ShippingRate;
 use Illuminate\Database\Seeder;
