@@ -23,7 +23,7 @@ The full system already runs end to end in a basic form: browse → add to cart 
 > | Online payment through the mock gateway | Checkout → Pay online (gateway running) | `app/Modules/Payments`, `mock-gateway/` |
 > | Order history | `/orders` | `app/Modules/Orders` |
 > | Stock goes down after an order | product page stock number | `app/Modules/Inventory` |
-> | Order email (written to `storage/logs/laravel.log`) | place an order | `app/Modules/Notifications` |
+> | Queued order email (log or Mailtrap SMTP) | place an order | `app/Modules/Notifications` |
 > | Admin dashboard with sales and low stock | `/admin` as `admin@shop.test` | `app/Modules/Dashboard` |
 > | Reviews shown on the product page | any seeded product | `app/Modules/Reviews` |
 >
