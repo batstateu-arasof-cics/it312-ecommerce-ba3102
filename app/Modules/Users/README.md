@@ -6,7 +6,7 @@
 ## Team — Group 3
 | | |
 | --- | --- |
-| Group GitHub account | _not set yet: add it in your first PR_ |
+| Group GitHub account | @it312-ba3102-group3 |
 | Members | 3 (names are in the class tracker) |
 
 ## Scope
