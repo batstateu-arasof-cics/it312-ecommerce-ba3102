@@ -11,12 +11,12 @@
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
     <nav class="bg-white border-b">
-        <div class="max-w-6xl mx-auto px-4 h-14 flex items-center gap-6">
+        <div class="max-w-6xl mx-auto px-4 min-h-14 py-2 flex flex-wrap items-center gap-4 sm:gap-6">
             <a href="{{ route('catalog.index') }}" class="font-bold text-lg">{{ config('app.name') }}</a>
             <a href="{{ route('catalog.index') }}" class="text-sm hover:underline">Shop</a>
             <a href="{{ route('search.index') }}" class="text-sm hover:underline">Search</a>
 
-            <div class="ml-auto flex items-center gap-4 text-sm">
+            <div class="ml-auto flex flex-wrap items-center gap-4 text-sm">
                 @auth
                     <a href="{{ route('cart.index') }}" class="hover:underline">Cart</a>
                     <a href="{{ route('orders.index') }}" class="hover:underline">My Orders</a>
@@ -36,7 +36,7 @@
         </div>
     </nav>
 
-    <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-1">
+    <main class="max-w-6xl w-full min-w-0 mx-auto px-4 py-8 flex-1">
         @if (session('success'))
             <div class="mb-6 rounded bg-green-100 text-green-800 px-4 py-3">{{ session('success') }}</div>
         @endif

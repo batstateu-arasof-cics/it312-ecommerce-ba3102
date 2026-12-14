@@ -33,5 +33,11 @@
     </section>
 </div>
 
-{{-- TODO (Dashboard team): links to admin pages of other teams (products, orders, inventory, vouchers, reviews) as they are merged --}}
+<nav aria-label="Shipping administration" class="mt-8 border-t border-gray-200 pt-6">
+    <h2 class="mb-3 font-semibold">Shipping</h2>
+    <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        <li><a href="{{ route('admin.shipping-rates.index') }}" class="font-medium text-blue-800 underline underline-offset-2 hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Manage shipping rates</a></li>
+        <li><a href="{{ route('admin.shipments.index') }}" class="font-medium text-blue-800 underline underline-offset-2 hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Manage shipments</a></li>
+    </ul>
+</nav>
 @endsection

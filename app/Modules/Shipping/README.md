@@ -26,13 +26,13 @@ Shipping fees by province or region, a shipment record per order (courier, track
 
 **Your work: Must items (graded)**
 - [ ] 1. Fee lookup by province, then region, then default; seeder with at least 4 provinces
-- [ ] 2. `CreateShipment` listener body: one `preparing` shipment per order
-- [ ] 3. Admin shipments list: enter courier and tracking number, mark shipped, fire `OrderShipped`
+- [x] 2. `CreateShipment` listener body: one `preparing` shipment per order
+- [x] 3. Admin shipments list: enter courier and tracking number, mark shipped, fire `OrderShipped`
 - [ ] 4. Customer tracking page (`/orders/{order}/tracking`), owner only + feature tests
 
 **Your work: Stretch items (bonus, after all Musts)**
-- [ ] Admin page to manage shipping rates
-- [ ] Mark delivered (status `delivered`)
+- [x] Admin page to manage shipping rates
+- [x] Mark delivered (status `delivered`)
 
 ## Interface provided — `App\Contracts\ShippingServiceInterface`
 | Method | Parameters | Returns | Status |
@@ -41,7 +41,7 @@ Shipping fees by province or region, a shipment record per order (courier, track
 | `getTracking` | `int $orderId` | `?Shipment` | Done |
 
 ## Events
-- Fires: `OrderShipped` (to do)
+- Fires: `OrderShipped` when an admin marks a shipment as shipped
 - Listens to: `OrderPlaced` → `CreateShipment`
 
 ## Dependencies used
@@ -57,11 +57,11 @@ Shipping fees by province or region, a shipment record per order (courier, track
 | `shipments` | order_id (unique), courier, tracking_number, status, shipped_at, delivered_at | same file |
 
 ## Routes
-None yet.
+- Admin: `/admin/shipping-rates` and `/admin/shipments`
 
 ## Setup and testing
 - Manual test: checkout shows ₱150 shipping
-- Automated tests:
+- Automated tests: `php artisan test tests/Feature/Shipping`
 
 ## Changelog
 | Date | Change | PR # | Author |
