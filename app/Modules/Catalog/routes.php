@@ -12,7 +12,9 @@ Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name
 Route::get('/categories/{category:slug}', [ProductController::class, 'category'])->name('catalog.category');
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    // TODO (Catalog team, Must 2): admin products
+    // Products are deactivated, never deleted (orders reference them).
+    Route::resource('products', AdminProductController::class)->except(['show', 'destroy']);
+    Route::patch('products/{product}/toggle', [AdminProductController::class, 'toggle'])->name('products.toggle');
 
     // TODO (Catalog team, Must 4): admin categories
 });
