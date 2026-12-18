@@ -1,21 +1,26 @@
 @extends('layouts.app')
 
-@section('title', 'Shop')
+@section('title', isset($currentCategory) ? $currentCategory->name : 'Shop')
 
 @section('content')
 <div class="flex gap-8">
     <aside class="w-48 shrink-0">
         <h2 class="font-semibold mb-2">Categories</h2>
         <ul class="space-y-1 text-sm">
+            <li>
+                <a href="{{ route('catalog.index') }}" class="hover:underline {{ isset($currentCategory) ? '' : 'font-bold' }}">All products</a>
+            </li>
             @foreach ($categories as $category)
-                {{-- TODO (Catalog team): link to the category page --}}
-                <li>{{ $category->name }}</li>
+                <li>
+                    <a href="{{ route('catalog.category', $category) }}"
+                       class="hover:underline {{ isset($currentCategory) && $currentCategory->id === $category->id ? 'font-bold' : '' }}">{{ $category->name }}</a>
+                </li>
             @endforeach
         </ul>
     </aside>
 
     <section class="flex-1">
-        <h1 class="text-2xl font-bold mb-6">All products</h1>
+        <h1 class="text-2xl font-bold mb-6">{{ isset($currentCategory) ? $currentCategory->name : 'All products' }}</h1>
         <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
             @forelse ($products as $product)
                 <a href="{{ route('catalog.show', $product) }}" class="bg-white rounded shadow hover:shadow-md block">
@@ -27,7 +32,7 @@
                     </div>
                 </a>
             @empty
-                <p>No products yet.</p>
+                <p class="col-span-full text-gray-500">{{ isset($currentCategory) ? 'No products in '.$currentCategory->name.' yet.' : 'No products yet.' }}</p>
             @endforelse
         </div>
         <div class="mt-6">{{ $products->links() }}</div>
