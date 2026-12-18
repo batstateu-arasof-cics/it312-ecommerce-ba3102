@@ -96,3 +96,4 @@ Categories, product listing, product detail page, and admin product management w
 | 2026-12-14 | [Catalog] Add product image upload, update `Product::imageUrl()` (Must 3) | #64 | Group 9 |
 | 2026-12- | [Catalog] Add admin category management and feature tests (Must 4) | | Group 9 |
 | 2026-12-15 | [Catalog] Add category page feature tests | #65 | Group 9 |
+| 2026-12-18 | [Catalog] Add admin product feature tests | | Group 9 |
