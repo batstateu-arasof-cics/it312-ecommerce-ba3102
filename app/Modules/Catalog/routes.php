@@ -16,5 +16,5 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('products', AdminProductController::class)->except(['show', 'destroy']);
     Route::patch('products/{product}/toggle', [AdminProductController::class, 'toggle'])->name('products.toggle');
 
-    // TODO (Catalog team, Must 4): admin categories
+    Route::resource('categories', AdminCategoryController::class)->except(['show']);
 });
