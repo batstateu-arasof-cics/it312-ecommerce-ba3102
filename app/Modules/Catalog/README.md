@@ -28,7 +28,7 @@ Categories, product listing, product detail page, and admin product management w
 - [x] 1. Category page (`/categories/{slug}`) and working links in the sidebar
 - [x] 2. Admin product list, create, edit, deactivate (`/admin/products`) with validation (price > 0, unique slug from name)
 - [x] 3. Product image upload to `storage/app/public/products`; update `Product::imageUrl()`
-- [x] 4. Admin category create, edit, delete + feature tests for the admin pages
+- [x] 4. Admin categories
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [ ] Multiple images per product
@@ -84,8 +84,9 @@ Categories, product listing, product detail page, and admin product management w
 - Category page: click a category in the sidebar of `/products`
 - Admin pages: log in as `admin@shop.test`, open `/admin/products` and `/admin/categories`
 - Image upload needs the storage link once: `php artisan storage:link` (uploads go to `storage/app/public/products`)
-- Notes: products are deactivated, not deleted (orders point to them). A category that still has products or sub-categories cannot be deleted. The admin form only sets stock when a product is created.
+- Notes: products are deactivated, not deleted (orders point to them). - A category that still has products or sub-categories cannot be deleted. The admin form only sets stock when a product is created.
 - Automated tests: `php artisan test tests/Feature/Catalog` (`CategoryPageTest`, `AdminProductTest`, `AdminCategoryTest`; the image tests need the PHP `gd` extension)
+
 
 ## Changelog
 | Date | Change | PR # | Author |
