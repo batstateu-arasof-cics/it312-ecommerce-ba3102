@@ -65,7 +65,7 @@ None.
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
-| | Must 1: Add category filter | — | Amiel |
-| | Must 2: Add minimum and maximum price filters | — | Amiel |
-| | Must 3: Add sorting options | — | Amiel |
-| | Must 4: Add filter inputs, validation, and combined filter tests | — | Amiel |
+| | Must 1: Add category filter | #70 | Amiel |
+| | Must 2: Add minimum and maximum price filters | #70 | Amiel |
+| | Must 3: Add sorting options | #70 | Amiel |
+| | Must 4: Add filter inputs, validation, and combined filter tests | #70 | Amiel |
