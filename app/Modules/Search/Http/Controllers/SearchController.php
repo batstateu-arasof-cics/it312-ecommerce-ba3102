@@ -18,8 +18,8 @@ class SearchController extends Controller
 
     public function index(Request $request, SearchServiceInterface $search)
     {
-        // "gte:min_price" only makes sense when a min price was actually typed (the form sends empty strings).
-        $maxPriceRules = ['nullable', 'numeric', 'min:0'];
+        // Only check "gte:min_price" when a min price was entered (the form sends empty values).
+        $maxPriceRules = ['nullable', 'numeric', 'min:0', 'max:99999999.99'];
         if (is_numeric($request->query('min_price'))) {
             $maxPriceRules[] = 'gte:min_price';
         }
@@ -27,7 +27,7 @@ class SearchController extends Controller
         $validator = Validator::make($request->query(), [
             'q' => ['nullable', 'string', 'max:100'],
             'category_id' => ['nullable', 'integer', 'exists:categories,id'],
-            'min_price' => ['nullable', 'numeric', 'min:0'],
+            'min_price' => ['nullable', 'numeric', 'min:0', 'max:99999999.99'],
             'max_price' => $maxPriceRules,
             'sort' => ['nullable', 'in:'.implode(',', array_keys(self::SORTS))],
         ], [
@@ -35,7 +35,7 @@ class SearchController extends Controller
         ]);
 
         if ($validator->fails()) {
-            // Back to a clean search page: the errors show in the layout and the form keeps what was typed.
+            // Go back to the plain search page. The errors show at the top and the form keeps the input.
             return redirect()->route('search.index')
                 ->withErrors($validator)
                 ->withInput($request->query());
