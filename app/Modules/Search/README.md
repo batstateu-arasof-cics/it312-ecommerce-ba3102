@@ -69,4 +69,4 @@ None.
 | | Must 2: Add minimum and maximum price filters | #70 | Amiel |
 | | Must 3: Add sorting options | #70 | Amiel |
 | | Must 4: Add filter inputs, validation, and combined filter tests | #70 | Amiel |
-| 2026-12-20 | Add search filter and robustness feature tests | | julby-mb |
+| 2026-12-20 | Add search filter and robustness feature tests | #72 | julby-mb |
