@@ -8,7 +8,7 @@
 ## Team — Group 9
 | | |
 | --- | --- |
-| Group GitHub account | _not set yet: add it in your first PR_ |
+| Group GitHub account | pzyrellshayne |
 | Members | 4 (names are in the class tracker) |
 
 ## Scope
@@ -24,10 +24,10 @@ Keyword search, filters (category, price range, rating), sorting, and pagination
 > - [x] Paginated results page
 
 **Your work: Must items (graded)**
-- [ ] 1. Category filter
-- [ ] 2. Price range filter (min, max)
-- [ ] 3. Sorting: price low–high, high–low, newest
-- [ ] 4. Filter inputs that keep their values, validated in `SearchController` + feature tests combining filters
+- [x] 1. Category filter
+- [x] 2. Price range filter (min, max)
+- [x] 3. Sorting: price low–high, high–low, newest
+- [x] 4. Filter inputs that keep their values, validated in `SearchController` + feature tests combining filters
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [ ] Rating filter using Reviews team's reviews
@@ -36,7 +36,7 @@ Keyword search, filters (category, price range, rating), sorting, and pagination
 ## Interface provided — `App\Contracts\SearchServiceInterface`
 | Method | Parameters | Returns | Status |
 | --- | --- | --- | --- |
-| `search` | `string $query, array $filters, int $perPage = 12` | `LengthAwarePaginator` of `Product` | Keyword only; filters **to do** |
+| `search` | `string $query, array $filters, int $perPage = 12` | `LengthAwarePaginator` of `Product` | Keyword, category_id, min_price, max_price, sort done; min_rating to do (Stretch) |
 
 ## Events
 - Fires: none
@@ -58,9 +58,15 @@ None.
 
 ## Setup and testing
 - Manual test: `/search?q=coffee`
-- Automated tests:
+- Filter test: `/search?category_id=1&min_price=100&max_price=300&sort=price_asc`
+- Automated tests: `SearchFilterTest` and `SearchRobustnessTest`.
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| | Must 1: Add category filter | #70 | Amiel |
+| | Must 2: Add minimum and maximum price filters | #70 | Amiel |
+| | Must 3: Add sorting options | #70 | Amiel |
+| | Must 4: Add filter inputs, validation, and combined filter tests | #70 | Amiel |
+| 2026-12-20 | Add search filter and robustness feature tests | #72 | julby-mb |
