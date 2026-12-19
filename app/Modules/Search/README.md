@@ -59,7 +59,7 @@ None.
 ## Setup and testing
 - Manual test: `/search?q=coffee`
 - Filter test: `/search?category_id=1&min_price=100&max_price=300&sort=price_asc`
-- Automated tests:
+- Automated tests: `SearchFilterTest` and `SearchRobustnessTest`.
 
 ## Changelog
 | Date | Change | PR # | Author |
@@ -69,3 +69,4 @@ None.
 | | Must 2: Add minimum and maximum price filters | #70 | Amiel |
 | | Must 3: Add sorting options | #70 | Amiel |
 | | Must 4: Add filter inputs, validation, and combined filter tests | #70 | Amiel |
+| 2026-12-20 | Add search filter and robustness feature tests | #72 | julby-mb |
