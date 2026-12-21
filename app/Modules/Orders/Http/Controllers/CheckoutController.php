@@ -3,6 +3,7 @@
 namespace App\Modules\Orders\Http\Controllers;
 
 use App\Contracts\CartServiceInterface;
+use App\Contracts\CatalogServiceInterface;
 use App\Contracts\OrderServiceInterface;
 use App\Contracts\PaymentServiceInterface;
 use App\Contracts\ShippingServiceInterface;
@@ -32,14 +33,33 @@ class CheckoutController extends Controller
         return view('orders::checkout', compact('items', 'address', 'subtotal', 'shippingFee'));
     }
 
-    public function store(Request $request, OrderServiceInterface $orders, PaymentServiceInterface $payments)
+    public function store(
+        Request $request,
+        CartServiceInterface $cart,
+        OrderServiceInterface $orders,
+        PaymentServiceInterface $payments,
+        CatalogServiceInterface $catalog,
+    )
     {
         $data = $request->validate([
             'payment_method' => ['required', 'in:cod,online'],
             'voucher_code' => ['nullable', 'string', 'max:50'],
         ]);
 
-        // TODO (Orders team): re-check stock for every item before creating the order (CatalogServiceInterface::isAvailable)
+        $cartItems = $cart->getItems($request->user()->id);
+
+        if ($cartItems->isEmpty()) {
+            return redirect()->route('cart.index')->with('error', 'Your cart is empty.');
+        }
+
+        foreach ($cartItems as $item) {
+            if (! $catalog->isAvailable($item->product_id, $item->quantity)) {
+                return redirect()->route('cart.index')->with(
+                    'error',
+                    'Insufficient stock for '.$item->product->name.'.',
+                );
+            }
+        }
 
         $order = $orders->createFromCart($request->user()->id, $data);
         $payment = $payments->createPayment($order, $data['payment_method']);
