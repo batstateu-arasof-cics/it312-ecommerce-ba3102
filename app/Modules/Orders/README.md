@@ -39,7 +39,7 @@ Checkout, order creation from the cart, customer order history and detail, cance
 | --- | --- | --- | --- |
 | `createFromCart` | `int $userId, array $checkout` (address_id, voucher_code, payment_method) | `Order` | Done |
 | `find` | `int $orderId` | `?Order` with items | Done |
-| `updateStatus` | `int $orderId, string $status` | `Order` | Partial (Must 2: enforce transitions, fire `OrderCancelled`) |
+| `updateStatus` | `int $orderId, string $status` | `Order` | Done |
 | `hasPurchased` | `int $userId, int $productId` | `bool` | Done |
 
 ## Events
@@ -73,10 +73,17 @@ Checkout, order creation from the cart, customer order history and detail, cance
 | PATCH | `/admin/orders/{order}/status` | `AdminOrderController@updateStatus` | auth, admin |
 
 ## Setup and testing
-- Manual test: add items to the cart, check out with COD, see the order in `/orders` and the stock go down on the product page
+- Manual test:
+  1. Add items to the cart and complete checkout with COD.
+  2. Open `/orders` and select an order to view details.
+  3. Cancel a pending order from `/orders/{order}`.
+  4. Open `/admin/orders` as `admin@shop.test` and update an order status.
 - Automated tests:
+  - `php artisan test tests/Feature/Orders/OrdersMustTest.php`
+  - `php artisan test`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
+| 2026-12-16 | Added order detail, cancellation, admin status management, stock re-check, and feature tests | | Group 2 |
 | | Starter code from instructor | — | Instructor |

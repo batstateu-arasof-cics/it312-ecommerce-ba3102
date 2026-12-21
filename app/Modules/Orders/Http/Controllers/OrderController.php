@@ -40,10 +40,10 @@ class OrderController extends Controller
         try {
             $orders->updateStatus($order->id, Order::CANCELLED);
         } catch (InvalidArgumentException $e) {
-            return redirect()->back()->with('error', $e->getMessage());
+            return redirect()->back()->withErrors(['order' => $e->getMessage()]);
         }
 
-        return redirect()->route('orders.show', $order)
-            ->with('success', 'Order '.$order->number().' cancelled.');
+        return redirect()->route('orders.index')
+            ->with('success', 'Order cancelled.');
     }
 }
