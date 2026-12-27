@@ -71,3 +71,4 @@ None.
 | | Starter code from instructor | — | Instructor |
 | 2026-12-05 | Orders by status, average order value, top 5 products, sales report page with date range, Dashboard feature tests | — | jessica0192006 |
 | 2026-12-14 | CSV export of the sales report (`/admin/reports/sales/export`) and CSV export feature tests | — | John Patrick P. Panillos |
+| 2026-12-27 | Renamed branch to feature/dashboard-csv-export; added CSV export screenshot and PR description updates | — | Current user |
