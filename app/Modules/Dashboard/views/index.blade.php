@@ -14,7 +14,18 @@
         <p class="text-sm text-gray-500">Orders</p>
         <p class="text-2xl font-bold">{{ $summary['order_count'] }}</p>
     </div>
-    {{-- TODO (Dashboard team): orders by status, average order value --}}
+    <div class="bg-white rounded shadow p-4">
+        <p class="text-sm text-gray-500">Average order</p>
+        <p class="text-2xl font-bold">₱{{ number_format($summary['average_order_value'], 2) }}</p>
+    </div>
+    <div class="bg-white rounded shadow p-4">
+        <p class="text-sm text-gray-500">Orders by status</p>
+        @forelse ($summary['orders_by_status'] as $status => $total)
+            <p class="text-sm">{{ ucfirst($status) }}: {{ $total }}</p>
+        @empty
+            <p class="text-sm text-gray-500">No orders yet.</p>
+        @endforelse
+    </div>
 </div>
 
 <div class="grid md:grid-cols-2 gap-6">
@@ -28,8 +39,11 @@
     </section>
     <section class="bg-white rounded shadow p-4">
         <h2 class="font-semibold mb-2">Top products</h2>
-        {{-- TODO (Dashboard team): top 5 products by quantity sold --}}
-        <p class="text-sm text-gray-500">Not built yet.</p>
+        @forelse ($summary['top_products'] as $product)
+            <p class="text-sm">{{ $product->product_name }} — {{ $product->qty_sold }} sold</p>
+        @empty
+            <p class="text-sm text-gray-500">No sales yet.</p>
+        @endforelse
     </section>
 </div>
 

@@ -1,11 +1,12 @@
 ## Team and module
-Group #: 
-Module: 
+Group #: 7
+Module: Dashboard
 
 ## What this PR does
 <!-- One or two sentences. -->
+Note: This PR builds on #40 (Dashboard reports feature). Ensure #40 merges first before this PR is tested.
 
-Closes #
+Closes # (no issue exists for Dashboard Must 3)
 
 ## Checklist
 - [ ] Only files in my team's module folder (and my team's tests) are changed, OR the other team approved
@@ -21,7 +22,8 @@ Closes #
 
 ## Screenshots (for UI changes)
 
-<!-- After your team leader approves, the Platform group tests and merges this PR. -->
+<!-- Add a screenshot of the Export CSV button/page here -->
+
 
 ## Platform review (Platform group fills this in)
 - [ ] Pulled the branch, `migrate:fresh --seed` and `php artisan test` pass locally
