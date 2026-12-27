@@ -2,6 +2,7 @@
 
 namespace App\Modules\Catalog\Models;
 
+use App\Modules\Catalog\Models\Concerns\GeneratesUniqueSlug;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Product extends Model
 {
+    use GeneratesUniqueSlug;
+
     protected $fillable = [
         'category_id', 'name', 'slug', 'description', 'price', 'stock', 'image', 'is_active',
     ];
@@ -31,9 +34,19 @@ class Product extends Model
         return $query->where('is_active', true);
     }
 
+    /** True when the image is a full URL instead of an uploaded file. */
+    public function hasExternalImage(): bool
+    {
+        return $this->image !== null && preg_match('#^https?://#i', $this->image) === 1;
+    }
+
     public function imageUrl(): string
     {
-        // TODO (Catalog team): return the uploaded image from storage once image upload is built
-        return $this->image ?: 'https://placehold.co/400x300?text='.urlencode($this->name);
+        if ($this->image) {
+            // Uploaded files are stored in storage/app/public/products (run php artisan storage:link).
+            return $this->hasExternalImage() ? $this->image : asset('storage/'.$this->image);
+        }
+
+        return 'https://placehold.co/400x300?text='.urlencode($this->name);
     }
 }
