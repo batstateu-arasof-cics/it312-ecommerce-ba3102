@@ -27,7 +27,7 @@ Checkout, order creation from the cart, customer order history and detail, cance
 **Your work: Must items (graded)**
 - [ ] 1. Order detail page (`/orders/{order}`): items, totals, address, payment status, tracking from `ShippingServiceInterface`; owner only
 - [ ] 2. Cancel a pending order (`POST /orders/{order}/cancel`); `updateStatus()` enforces `canTransitionTo()` and fires `OrderCancelled`
-- [ ] 3. Admin order list with a status dropdown that calls `updateStatus()` (`/admin/orders`)
+- [x] 3. Admin order list with a status dropdown that calls `updateStatus()` (`/admin/orders`)
 - [ ] 4. Re-check stock for every item before placing the order + feature tests (totals, empty cart, cancel, invalid transition)
 
 **Your work: Stretch items (bonus, after all Musts)**
@@ -69,10 +69,11 @@ Checkout, order creation from the cart, customer order history and detail, cance
 | GET | `/orders` | `OrderController@index` | auth |
 
 ## Setup and testing
-- Manual test: add items to the cart, check out with COD, see the order in `/orders` and the stock go down on the product page
-- Automated tests:
+- Manual test: log in as `admin@shop.test` (`password`), open `/admin/orders`, and use the status dropdown to move an order forward (for example `pending` -> `paid`). Invalid transitions should show an error and keep the previous status.
+- Automated tests: `tests/Feature/Orders/AdminOrderManagementTest.php`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-15 | Added admin order list page with status update action and feature tests | — | Group 2 |
