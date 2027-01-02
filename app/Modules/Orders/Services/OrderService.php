@@ -7,6 +7,7 @@ use App\Contracts\OrderServiceInterface;
 use App\Contracts\ShippingServiceInterface;
 use App\Contracts\UserServiceInterface;
 use App\Contracts\VoucherServiceInterface;
+use App\Events\OrderCancelled;
 use App\Events\OrderPlaced;
 use App\Modules\Orders\Models\Order;
 use App\Modules\Users\Models\Address;
@@ -86,12 +87,21 @@ class OrderService implements OrderServiceInterface
             throw new InvalidArgumentException("Unknown order status: {$status}");
         }
 
-        $order = Order::findOrFail($orderId);
+        $order = DB::transaction(function () use ($orderId, $status) {
+            $order = Order::lockForUpdate()->findOrFail($orderId);
 
-        // TODO (Orders team, Must 2): throw InvalidArgumentException when ! $order->canTransitionTo($status)
-        // TODO (Orders team, Must 2): after saving, fire OrderCancelled::dispatch($order) when $status is cancelled
+            if (! $order->canTransitionTo($status)) {
+                throw new InvalidArgumentException("Order cannot transition from {$order->status} to {$status}.");
+            }
 
-        $order->update(['status' => $status]);
+            $order->update(['status' => $status]);
+
+            return $order;
+        });
+
+        if ($status === Order::CANCELLED) {
+            OrderCancelled::dispatch($order);
+        }
 
         return $order;
     }
